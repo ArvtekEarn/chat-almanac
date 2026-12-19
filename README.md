@@ -1,8 +1,7 @@
 # Chat Almanac (idea #113)
 
 Private, local library for ChatGPT, Claude and Gemini chats: one search box, folders, tags, Markdown/ZIP export.
-Chrome MV3 + Firefox build. v0.1.0, private, not published. See `SPEC.md` (what is verified and what is not) and
-`store/STORE.md` (listing kit).
+Chrome MV3 + Firefox build. v0.1.0, private, not published.
 
     npm install                 # once: linkedom for the node tests
     node --test tests/          # 14 unit tests
