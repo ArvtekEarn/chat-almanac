@@ -2,17 +2,24 @@
 // (the browser's, or linkedom in tests). Classic script: sets globalThis.CA.htmlToMd.
 (function () {
   const CA = globalThis.CA = globalThis.CA || {};
-  const SKIP = new Set(['BUTTON', 'SVG', 'SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'INPUT', 'TEXTAREA', 'SELECT']);
+  const SKIP = new Set(['BUTTON', 'SVG', 'SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'INPUT', 'TEXTAREA', 'SELECT',
+    // Gemini: citation chips and footnote numbers, icons, icon buttons
+    'SOURCE-FOOTNOTE', 'SOURCES-CAROUSEL-INLINE', 'SOURCES-CAROUSEL', 'SOURCE-INLINE-CHIP', 'MAT-ICON', 'GEM-ICON', 'GEM-ICON-BUTTON']);
   const BLOCK = new Set(['P', 'DIV', 'SECTION', 'ARTICLE', 'HEADER', 'FOOTER', 'MAIN', 'ASIDE', 'FIGURE', 'DETAILS', 'SUMMARY']);
   const tag = n => (n.tagName || '').toUpperCase();
-  const isHidden = n => n.getAttribute && (n.getAttribute('aria-hidden') === 'true' || /\bsr-only\b/.test(n.getAttribute('class') || ''));
+  // Hidden for everyone (hidden, aria-hidden), screen-reader-only labels ("You said:", "Claude responded: …"), code-block
+  // headers (language name + Copy button) and per-message toolbars.
+  const HIDDEN_CLASS = /\b(sr-only|cdk-visually-hidden|code-block-decoration)\b/;
+  const isHidden = n => n.getAttribute && (n.hasAttribute('hidden') || n.getAttribute('aria-hidden') === 'true' || HIDDEN_CLASS.test(n.getAttribute('class') || '')
+    || n.hasAttribute('data-message-actions') || n.hasAttribute('data-chrome') /* Claude code-block language label */ || n.getAttribute('role') === 'toolbar');
 
   function codeLang(pre) {
     const code = pre.querySelector('code') || pre;
     const m = /(?:language|lang)-([\w+#.-]+)/.exec((code.getAttribute && code.getAttribute('class')) || '');
     if (m) return m[1];
-    const dl = pre.getAttribute && (pre.getAttribute('data-language') || (code.getAttribute && code.getAttribute('data-language')));
-    return dl || '';
+    const at = a => (pre.getAttribute && pre.getAttribute(a)) || (code.getAttribute && code.getAttribute(a)) || '';
+    const dl = at('data-language') || at('data-code-language');
+    return /^(text|plaintext)$/i.test(dl) ? '' : dl;
   }
   function fence(text) { let f = '```'; while (text.includes(f)) f += '`'; return f; }
 
@@ -48,6 +55,9 @@
     if (t === 'EM' || t === 'I') { const s = children(n, ctx); return s.trim() ? `*${s.trim()}*` : s; }
     if (t === 'DEL' || t === 'S') return `~~${children(n, ctx).trim()}~~`;
     if (t === 'CODE') { const s = n.textContent; const b = s.includes('`') ? '``' : '`'; return b + s + b; }
+    // A code-block wrapper ("bash code" group on Claude): keep only the code, not its language label or buttons.
+    if (n.getAttribute('role') === 'group' && /\bcode$/i.test(n.getAttribute('aria-label') || '') && n.querySelector('pre'))
+      return [...n.querySelectorAll('pre')].map(p => conv(p, ctx)).join('');
     if (t === 'PRE') {
       const code = (n.querySelector('code') || n).textContent.replace(/\n$/, '');
       const f = fence(code); return '\n\n' + f + codeLang(n) + '\n' + code + '\n' + f + '\n\n';
@@ -57,6 +67,7 @@
     if (t === 'UL' || t === 'OL') return list(n, ctx, t === 'OL');
     if (t === 'TABLE') return table(n, ctx);
     if (t === 'BLOCKQUOTE') return '\n\n' + children(n, ctx).trim().split('\n').map(l => '> ' + l).join('\n') + '\n\n';
+    if (n.getAttribute('data-d-component') === 'badge') return ' ' + children(n, ctx).trim() + ' '; // ChatGPT inline chips
     if (BLOCK.has(t)) return '\n\n' + children(n, ctx).trim() + '\n\n';
     return children(n, ctx);
   }
@@ -67,7 +78,7 @@
       const f = /^(`{3,})/.exec(line.trimStart());
       if (inFence) { out.push(line); if (f && line.trim() === inFence) inFence = null; continue; }
       if (f) { inFence = f[1]; out.push(line); continue; }
-      line = line.replace(/[ \t]+$/, '');
+      line = line.replace(/[ \t]+$/, '').replace(/(\S) {2,}/g, '$1 ');
       if (!/^ +(?:[-*] |\d+\. |> )/.test(line) && !/^ {2,}\S/.test(line)) line = line.trimStart();
       out.push(line);
     }

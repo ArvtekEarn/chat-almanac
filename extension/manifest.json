@@ -2,16 +2,51 @@
   "manifest_version": 3,
   "name": "Chat Almanac: search & folders for AI chats",
   "short_name": "Chat Almanac",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "One search box, folders, tags and Markdown export for your ChatGPT, Claude & Gemini chats. 100% local: no account, no server.",
-  "background": { "service_worker": "background.js" },
-  "action": { "default_title": "Open Chat Almanac" },
-  "side_panel": { "default_path": "panel.html" },
-  "permissions": ["sidePanel", "unlimitedStorage"],
-  "content_scripts": [{
-    "matches": ["https://claude.ai/*", "https://chatgpt.com/*", "https://chat.openai.com/*", "https://gemini.google.com/*"],
-    "js": ["lib/md.js", "lib/parse-claude.js", "lib/parse-chatgpt.js", "lib/parse-gemini.js", "lib/capture.js", "content.js"],
-    "run_at": "document_idle"
-  }],
-  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open Chat Almanac"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "permissions": [
+    "sidePanel",
+    "unlimitedStorage",
+    "scripting"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*",
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "lib/md.js",
+        "lib/parse-claude.js",
+        "lib/parse-chatgpt.js",
+        "lib/parse-gemini.js",
+        "lib/capture.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "host_permissions": [
+    "https://claude.ai/*",
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://gemini.google.com/*"
+  ]
 }

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat Almanac: privacy policy</title>
+<meta name="description" content="Chat Almanac keeps your AI chats only in your browser. No server, no account, no analytics.">
+<link rel="icon" href="favicon.png">
+<style>
+:root { --bg:#fff; --fg:#1d1d22; --mute:#5c5c66; --line:#e3e3ea; --acc:#3b5bdb; }
+@media (prefers-color-scheme: dark) { :root { --bg:#1b1b1d; --fg:#ececef; --mute:#a0a0aa; --line:#333338; --acc:#8ea2ff; } }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width:720px; margin:0 auto; padding:32px 20px 64px; }
+header { display:flex; align-items:center; gap:12px; } header img { width:40px; height:40px; }
+h1 { font-size:1.6rem; margin:0; } h2 { font-size:1.15rem; margin-top:2rem; }
+.lead { font-size:1.1rem; border-left:4px solid var(--acc); padding:8px 14px; margin:24px 0; }
+table { border-collapse:collapse; width:100%; font-size:.95rem; } td, th { border-top:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+code { font-size:.9em; } a { color:var(--acc); } small, .mute { color:var(--mute); }
+</style>
+</head>
+<body>
+<main>
+<header><img src="favicon.png" alt=""><h1>Chat Almanac: privacy policy</h1></header>
+<p class="mute">Effective 19 December 2026 · applies to the Chat Almanac browser extension for Chrome, Edge and Firefox, version 0.2.0 and later.</p>
+
+<p class="lead"><strong>Your chats never leave your browser.</strong> Chat Almanac has no server, no account and no analytics.
+It collects nothing, sends nothing and shares nothing with anyone, including us.</p>
+
+<h2>What the extension does with your data</h2>
+<ul>
+<li>When you open a conversation on <code>chatgpt.com</code>, <code>chat.openai.com</code>, <code>claude.ai</code> or <code>gemini.google.com</code>,
+the extension reads the text of that conversation from the page you are looking at and saves a copy in the extension's own
+storage in your browser (IndexedDB). It does not read your other chats, does not call the sites' APIs and does not load anything in the background.</li>
+<li>Folders, tags, settings and the search index are stored in the same place, on your device only.</li>
+<li>Files you export (Markdown, ZIP, backup) are created in your browser and saved where you choose. Files you import
+(a backup, or the <code>conversations.json</code> of an official ChatGPT or Claude data export) are read in your browser and never uploaded.</li>
+<li>If a chat page can't be read, the extension shows a report you can copy yourself. It contains only the type of page, counts of page elements
+and the browser version, no chat text, and it is never sent automatically.</li>
+</ul>
+
+<h2>What it does not do</h2>
+<ul>
+<li>No network request of its own: no server, no cloud sync, no remote code, no fonts or scripts from other sites.</li>
+<li>No analytics, telemetry, tracking, cookies, advertising or profiling.</li>
+<li>No sale, transfer or sharing of data with anyone, and no use of your data for anything other than showing you your own library.</li>
+<li>No access to any website other than the four listed above.</li>
+</ul>
+
+<h2>Permissions, and why each is needed</h2>
+<table>
+<tr><th>Permission</th><th>Why</th></tr>
+<tr><td>Access to chatgpt.com, chat.openai.com, claude.ai, gemini.google.com</td><td>To read the conversation you have open on these sites and save it locally. No other site is accessible.</td></tr>
+<tr><td><code>scripting</code></td><td>On install or update only: to start the same reader in chat tabs that were already open, so you don't have to reload them.</td></tr>
+<tr><td><code>sidePanel</code> (Chrome, Edge) / sidebar (Firefox)</td><td>To show your library and search next to the chat.</td></tr>
+<tr><td><code>unlimitedStorage</code></td><td>So that thousands of saved chats fit in the browser's local storage. Nothing is stored anywhere else.</td></tr>
+</table>
+
+<h2>Keeping and deleting your data</h2>
+<p>Your library stays on your device until you delete it. You can delete a chat in the panel, pause saving per site in Settings,
+or remove everything by uninstalling the extension (the browser deletes its storage). A backup file you exported stays wherever you saved it.</p>
+
+<h2>Open source</h2>
+<p>The full source code is public under the MIT licence: <a href="https://github.com/ArvtekEarn/chat-almanac">github.com/ArvtekEarn/chat-almanac</a>.
+You can check every line of what the extension does.</p>
+
+<h2>Changes and contact</h2>
+<p>If this policy changes, the new version will be published on this page with a new date. Questions or problems:
+<a href="https://github.com/ArvtekEarn/chat-almanac/issues">open an issue on GitHub</a>.</p>
+
+<p><small>Chat Almanac is not affiliated with OpenAI, Anthropic or Google. ChatGPT, Claude and Gemini are trademarks of their owners.</small></p>
+</main>
+</body>
+</html>

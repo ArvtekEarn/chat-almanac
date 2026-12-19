@@ -5,17 +5,61 @@
   CA.chatKey = (assistant, convId) => `${assistant}:${convId}`;
   CA.uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 
-  // A capture from a page -> the stored record. Never loses text: a shorter capture (long chat partly loaded,
-  // or the page still rendering) keeps the longer stored messages.
+  // Merging the messages of a new capture into the stored ones, so a chat only grows.
+  // ChatGPT virtualizes long chats (only the turns on screen are in the page), so a capture can be any window of the
+  // chat: the top, the bottom, the middle. The two lists are aligned: by the turn key the page gives (key, e.g.
+  // ChatGPT's data-turn-key + role) when both sides have one, else by role + text. Matching messages keep the longer text,
+  // except the stored last message, which takes the new capture's text (a reply that was still streaming).
+  // No overlap at all (or an edit that changed the conversation): the longer of the two wins, as before.
+  const textLen = ms => ms.reduce((n, m) => n + (m.text || '').length, 0);
+  function same(a, b, loose) {
+    if (a.role !== b.role) return 0;
+    if (a.key && b.key) return a.key === b.key ? 2 : 0;
+    if (a.text === b.text) return 2;
+    const x = a.text || '', y = b.text || '';
+    if (x.length >= 20 && y.length >= 20 && (x.startsWith(y) || y.startsWith(x))) return 1; // streaming / cut off
+    return loose ? 1 : 0;
+  }
+  // Best offset d (cap[i] sits at old[i + d]) where every overlapping pair matches and at least one matches strictly.
+  function align(old, cap) {
+    let best = null;
+    for (let d = -(cap.length - 1); d <= old.length - 1; d++) {
+      let n = 0, strict = 0, ok = true;
+      for (let i = Math.max(0, -d); i < cap.length && i + d < old.length; i++) {
+        const r = same(old[i + d], cap[i], i + d === old.length - 1);
+        if (!r) { ok = false; break; }
+        n++; if (r === 2) strict++;
+      }
+      if (ok && n && (strict || old.length === 1) && (!best || n > best.n || (n === best.n && strict > best.strict))) best = { d, n, strict };
+    }
+    return best;
+  }
+  CA.mergeMessages = function (old, cap) {
+    old = old || []; cap = cap || [];
+    if (!old.length) return cap; if (!cap.length) return old;
+    const a = align(old, cap);
+    if (!a) return cap.length > old.length || (cap.length === old.length && textLen(cap) >= textLen(old)) ? cap : old;
+    const { d } = a; const out = [];
+    for (let i = 0; i < -d; i++) out.push(cap[i]);                        // earlier turns the page just showed
+    for (let j = 0; j < old.length; j++) {
+      const i = j - d, o = old[j];
+      if (i < 0 || i >= cap.length) { out.push(o); continue; }
+      const c = cap[i];
+      const keep = j === old.length - 1 || (c.text || '').length >= (o.text || '').length ? c : o;
+      out.push(keep.key || !(c.key || o.key) ? keep : { ...keep, key: c.key || o.key });
+    }
+    for (let i = old.length - d; i < cap.length; i++) out.push(cap[i]);  // later turns
+    return out;
+  };
+
+  // A capture from a page -> the stored record. Never loses text: see mergeMessages.
   CA.mergeCapture = function (old, cap, now) {
     const id = CA.chatKey(cap.assistant, cap.convId);
     if (!old) return { id, assistant: cap.assistant, convId: cap.convId, url: cap.url, title: cap.title || '',
       messages: cap.messages, created: now, updated: now, folder: null, tags: [], source: 'page' };
     const rec = { ...old, url: cap.url || old.url };
     if (cap.title) rec.title = cap.title;
-    const longer = cap.messages.length > old.messages.length ||
-      (cap.messages.length === old.messages.length && cap.messages.map(m => m.text).join('').length >= old.messages.map(m => m.text).join('').length);
-    if (longer) rec.messages = cap.messages;
+    rec.messages = CA.mergeMessages(old.messages, cap.messages);
     const changed = rec.title !== old.title || JSON.stringify(rec.messages) !== JSON.stringify(old.messages);
     if (changed) rec.updated = now;
     return changed || rec.url !== old.url ? rec : null; // null = nothing to write

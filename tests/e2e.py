@@ -9,14 +9,21 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 EXT = str(ROOT / 'extension'); FX = ROOT / 'tests' / 'fixtures'
 CHROME = os.environ.get('CHROME', os.path.expanduser('~/.cache/cft/chrome-linux64/chrome'))
 PAGES = {'claude.ai': 'claude.html', 'chatgpt.com': 'chatgpt.html', 'gemini.google.com': 'gemini.html'}
+# Live shared-chat pages (captured 19 Dec 2026) served at chat URLs, and one broken page (a "future layout").
+LIVE = {'/c/6b22e5b4-2a58-83ed-91be-4444a5280c13': 'live/chatgpt-share-code.html',
+        '/chat/769f5a96-b558-4401-a92c-09876cc39bc5': 'live/claude-share-code.html',
+        '/app/8c88c9c5dc150000': 'live/gemini-share-code.html'}
+BROKEN = '/c/dead0000-0000-4000-8000-00000000beef'
 
 def serve():
     class H(http.server.BaseHTTPRequestHandler):
         def log_message(self, *a): pass
         def do_GET(self):
             host = (self.headers.get('Host') or '').split(':')[0]
-            f = PAGES.get(host)
+            path = self.path.split('?')[0]
+            f = LIVE.get(path) or PAGES.get(host)
             body = (FX / f).read_bytes() if f else b'no'
+            if path == BROKEN: body = (FX / LIVE['/c/6b22e5b4-2a58-83ed-91be-4444a5280c13']).read_bytes().replace(b'data-message-role=', b'data-x-role=').replace(b'data-user-message', b'data-x-user')
             self.send_response(200 if f else 404); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.end_headers(); self.wfile.write(body)
     d = tempfile.mkdtemp()
     subprocess.run(['openssl', 'req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', '/CN=test', '-keyout', f'{d}/k.pem', '-out', f'{d}/c.pem'], check=True, capture_output=True)
@@ -124,5 +131,34 @@ async def run(ctx, shots):
     assert await count() == 17, 'paused site was captured'
     await panel.check('[data-cap="chatgpt"]'); await pg.reload(); await wait_count(18)
     print('pause setting OK')
+    # 7. live shared-chat markup (Dec 2026) captured on the three sites
+    for i, path in enumerate(LIVE):
+        host = 'chatgpt.com' if path.startswith('/c/') else 'claude.ai' if path.startswith('/chat/') else 'gemini.google.com'
+        pg = await ctx.new_page(); await pg.goto(f'https://{host}{path}'); await wait_count(19 + i)
+    chats = {c['title']: c for c in await sw.evaluate("async () => (await CA.db.all())")}
+    for t, n, code in [('Assemblaggio mecha modulare', 4, '```json'), ('SLC Motion Clone Project', 4, '```bash'), ('オンライン対戦バグ修正報告', 2, '```javascript')]:
+        assert t in chats and len(chats[t]['messages']) == n, (t, chats.get(t))
+        assert code in '\n'.join(m['text'] for m in chats[t]['messages']), t
+    print('live markup: ChatGPT, Claude, Gemini captured OK')
+    # 8. an unreadable chat page: banner with a copyable report in the panel, cleared by the next good capture
+    bad = await ctx.new_page(); await bad.goto('https://chatgpt.com' + BROKEN)
+    for _ in range(150):
+        f = await sw.evaluate("async () => await CA.db.meta('lastFailure', null)")
+        if f: break
+        await asyncio.sleep(0.1)
+    assert f and f['site'] == 'chatgpt' and f['messages'] == 0 and f['counts']['[data-message-role]'] == 0, f
+    await until(panel, "!document.getElementById('fail').hidden")
+    assert "Couldn't read your ChatGPT chat." in await panel.text_content('#failMsg')
+    rep = await panel.text_content('#failText')
+    assert rep.startswith("Chat Almanac ") and "couldn't read a ChatGPT chat" in rep.split("\n")[0] and 'mecha' not in rep and 'dead0000' not in rep, rep
+    assert await count() == 21
+    if shots: await panel.screenshot(path='/tmp/ca-fail-banner.png')
+    await pages[0].reload()  # a good ChatGPT capture clears the failure
+    for _ in range(60):
+        if not await sw.evaluate("async () => await CA.db.meta('lastFailure', null)"): break
+        await asyncio.sleep(0.1)
+    # same chat, nothing new: store() still clears the failure before merging
+    await until(panel, "document.getElementById('fail').hidden")
+    print('unreadable page: failure banner + report, cleared on next capture OK')
 
-asyncio.run(main(False))
+asyncio.run(main('--shots' in sys.argv))

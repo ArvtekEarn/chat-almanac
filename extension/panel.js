@@ -122,8 +122,19 @@ async function load() {
   const [chats, folders, settings] = await Promise.all([CA.db.all(), CA.db.meta('folders', []), CA.db.meta('settings', CA.DEFAULT_SETTINGS)]);
   S.chats = new Map(chats.map(c => [c.id, c])); S.folders = folders; S.settings = settings; S.index = new CA.Index(); chats.forEach(c => S.index.add(c));
   document.querySelectorAll('[data-cap]').forEach(b => (b.checked = settings.capture[b.dataset.cap] !== false));
-  render();
+  render(); showFailure();
 }
+// "Couldn't read this chat — report": the last chat page the parsers couldn't read (set by the background).
+async function showFailure() {
+  const f = await CA.db.meta('lastFailure', null); $('fail').hidden = !f; if (!f) return;
+  $('failMsg').textContent = `Couldn't read your ${f.name} chat.`;
+  $('failText').textContent = CA.failureReport(f, api.runtime.getManifest().version, navigator.userAgent);
+}
+$('failCopy').onclick = async () => {
+  const t = $('failText').textContent;
+  try { await navigator.clipboard.writeText(t); toast('Report copied.'); } catch (e) { $('failText').hidden = false; toast('Select the report below and copy it.'); }
+};
+$('failHide').onclick = async () => { await CA.db.setMeta('lastFailure', null); $('fail').hidden = true; };
 
 let qt; $('q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value; S.open = null; render(); }, 120); });
 $('fAssistant').onchange = e => { S.assistant = e.target.value; render(); };
@@ -154,6 +165,7 @@ document.querySelectorAll('[data-cap]').forEach(b => (b.onchange = async () => {
 $('wipe').onclick = async e => { if (!e.target.dataset.sure) { e.target.dataset.sure = 1; e.target.textContent = 'Click again: this deletes every saved chat'; return; } await CA.db.clear(); delete e.target.dataset.sure; e.target.textContent = 'Delete all saved chats'; await load(); toast('All data deleted.'); };
 $('openTab').onclick = () => window.open(api.runtime.getURL('panel.html?tab'), '_blank');
 api.runtime.onMessage.addListener(async msg => {
+  if (msg && msg.type === 'failure') showFailure();
   if (msg && msg.type === 'changed') { const c = await CA.db.get(msg.id); if (c) { S.chats.set(c.id, c); S.index.add(c); clearTimeout(load.t); load.t = setTimeout(render, 150); } }
 });
 load();

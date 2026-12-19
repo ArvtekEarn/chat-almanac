@@ -42,3 +42,6 @@ details summary { cursor:pointer; color:var(--mute); margin-top:4px; } .small { 
 .toast { position:fixed; bottom:12px; left:12px; right:12px; background:var(--fg); color:var(--bg); padding:8px 10px; border-radius:8px; }
 dialog { border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--fg); } dialog input { width:100%; }
 dialog menu { display:flex; justify-content:flex-end; gap:6px; padding:0; margin:10px 0 0; }
+.fail { margin:8px 10px 0; padding:8px 10px; border:1px solid var(--red); border-radius:8px; color:var(--fg); background:color-mix(in srgb, var(--red) 8%, transparent); font-size:12px; }
+.fail b { color:var(--red); } .fail .row { margin-top:6px; display:flex; gap:6px; }
+.fail pre { white-space:pre-wrap; font-size:11px; max-height:140px; overflow:auto; user-select:all; }

@@ -11,6 +11,11 @@
   </div>
   <div id="folders" class="folders"></div>
 </header>
+<div id="fail" class="fail" role="alert" hidden>
+  <b id="failMsg"></b> Nothing was saved from it. The site may have changed its page: copy the report (no chat text in it) and send it to us.
+  <div class="row"><button id="failCopy">Copy report</button><button id="failHide" class="ghost">Dismiss</button></div>
+  <pre id="failText" hidden></pre>
+</div>
 <div id="bulk" class="bulk" hidden>
   <span id="selCount"></span>
   <select id="bulkFolder"><option value="">Move to…</option></select>
@@ -37,6 +42,6 @@
   <div id="toast" class="toast" hidden></div>
 </footer>
 <dialog id="dlg"><form method="dialog"><p id="dlgMsg"></p><input id="dlgIn"><menu><button value="cancel" class="ghost">Cancel</button><button value="ok" id="dlgOk">OK</button></menu></form></dialog>
-<script src="lib/search.js"></script><script src="lib/export.js"></script><script src="lib/model.js"></script><script src="lib/db.js"></script>
+<script src="lib/search.js"></script><script src="lib/export.js"></script><script src="lib/model.js"></script><script src="lib/db.js"></script><script src="lib/capture.js"></script>
 <script src="panel.js"></script>
 </body></html>
