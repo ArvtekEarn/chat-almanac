@@ -32,6 +32,7 @@ No bundler, no transpiler: the files in `extension/` are the files that ship.
     npm install                 # once: linkedom, for the node tests
     node --test tests/          # unit tests: parsers (incl. live page snapshots), search, merge, export, imports
     python3 tests/e2e.py        # the real extension in Chrome for Testing (needs playwright; CHROME=path/to/chrome)
+    python3 tests/e2e_firefox.py [--live]  # the Firefox zip in real Firefox, as a temporary add-on (FIREFOX=..., CERTUTIL=...)
 
 The Firefox build is the same code with a different manifest (`tools/firefox_manifest.mjs`: event page instead of a
 service worker, sidebar instead of the side panel). `build.sh` needs `node` and `zip`.
