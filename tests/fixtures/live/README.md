@@ -2,7 +2,7 @@
 
 Public shared conversations, found through GitHub issue search, loaded without login in Chromium for Testing 156
 (Playwright, `--headless=new`, 9 s after DOM ready), then cut down with `tools/sanitize_snapshot.mjs` (scripts, styles,
-SVG, comments, attributes over 2 KB removed; first 2–6 turns kept; author names in screen-reader labels → "User").
+SVG, comments, attributes over 2 KB removed; first 2–6 turns kept; author names in screen-reader labels and the "Shared by" notice → "User").
 
 | File | Source | Kept |
 |---|---|---|
