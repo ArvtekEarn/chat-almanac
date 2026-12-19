@@ -1,0 +1,51 @@
+Chat Almanac: privacy policy
+
+Effective 19 December 2026 · applies to the Chat Almanac browser extension for Chrome, Edge and Firefox, version 0.2.0 and later.
+
+Your chats never leave your browser. Chat Almanac has no server, no account and no analytics.
+It collects nothing, sends nothing and shares nothing with anyone, including us.
+
+What the extension does with your data
+
+- When you open a conversation (your own, or a public shared chat) on chatgpt.com, chat.openai.com, claude.ai or gemini.google.com,
+the extension reads the text of that conversation from the page you are looking at and saves a copy in the extension's own
+storage in your browser (IndexedDB). It does not read your other chats, does not call the sites' APIs and does not load anything in the background.
+- Folders, tags, settings and the search index are stored in the same place, on your device only.
+- Files you export (Markdown, ZIP, backup) are created in your browser and saved where you choose. Files you import
+(a backup, or the conversations.json of an official ChatGPT or Claude data export) are read in your browser and never uploaded.
+- If a chat page can't be read, the extension shows a report you can copy yourself. It contains only the type of page, counts of page elements
+and the browser version, no chat text, and it is never sent automatically.
+
+What it does not do
+
+- No network request of its own: no server, no cloud sync, no remote code, no fonts or scripts from other sites.
+- No analytics, telemetry, tracking, cookies, advertising or profiling.
+- No sale, transfer or sharing of data with anyone, and no use of your data for anything other than showing you your own library.
+- No access to any website other than the four listed above.
+
+Permissions, and why each is needed
+
+- Access to chatgpt.com, chat.openai.com, claude.ai, gemini.google.com: To read the conversation you have open on these sites and save it locally. No other site is accessible.
+
+- scripting: On install or update only: to start the same reader in chat tabs that were already open, so you don't have to reload them.
+
+- sidePanel (Chrome, Edge) / sidebar (Firefox): To show your library and search next to the chat.
+
+- unlimitedStorage: So that thousands of saved chats fit in the browser's local storage. Nothing is stored anywhere else.
+
+Keeping and deleting your data
+
+Your library stays on your device until you delete it. You can delete a chat in the panel, pause saving per site in Settings,
+or remove everything by uninstalling the extension (the browser deletes its storage). A backup file you exported stays wherever you saved it.
+
+Open source
+
+The full source code is public under the MIT licence: https://github.com/ArvtekEarn/chat-almanac.
+You can check every line of what the extension does.
+
+Changes and contact
+
+If this policy changes, the new version will be published on this page with a new date. Questions or problems:
+https://github.com/ArvtekEarn/chat-almanac/issues.
+
+Chat Almanac is not affiliated with OpenAI, Anthropic or Google. ChatGPT, Claude and Gemini are trademarks of their owners.

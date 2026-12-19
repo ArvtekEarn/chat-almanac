@@ -11,6 +11,7 @@ chatgpt.com, claude.ai and gemini.google.com, and gives you one library for all 
   (title, assistant, date, url, tags) that drops into Obsidian or Notion
 - Import the official ChatGPT or Claude data export (`conversations.json`) to make your whole history searchable
 - Backup and restore everything as one JSON file; pause saving per site
+- Public shared chats you open (`/share/` links) are saved too
 - Long ChatGPT chats: the saved chat grows as you scroll and never shrinks
 
 **Privacy:** your chats are stored only in your browser (IndexedDB). No account, no server, no analytics, no network

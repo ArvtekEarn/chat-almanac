@@ -24,8 +24,8 @@
   const P = CA.parsers.claude = {
     name: 'Claude',
     match: u => /^https:\/\/claude\.ai\//.test(u),
-    convId: u => (/\/chat\/([0-9a-f-]{8,})/i.exec(new URL(u).pathname) || [])[1] || null,
-    url: id => `https://claude.ai/chat/${id}`,
+    convId: u => { const p = new URL(u).pathname, s = /^\/share\/([0-9a-f-]{8,})/i.exec(p); return s ? 'share-' + s[1] : (/\/chat\/([0-9a-f-]{8,})/i.exec(p) || [])[1] || null; },
+    url: id => id.startsWith('share-') ? `https://claude.ai/share/${id.slice(6)}` : `https://claude.ai/chat/${id}`,
     parse(doc, url) {
       const convId = P.convId(url); if (!convId) return null;
       const messages = [];

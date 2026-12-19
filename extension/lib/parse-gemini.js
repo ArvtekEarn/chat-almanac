@@ -15,8 +15,8 @@
   const P = CA.parsers.gemini = {
     name: 'Gemini',
     match: u => /^https:\/\/gemini\.google\.com\//.test(u),
-    convId: u => (/\/app\/([0-9a-f]{8,})/i.exec(new URL(u).pathname) || /\/gem\/[^/]+\/([0-9a-f]{8,})/i.exec(new URL(u).pathname) || [])[1] || null,
-    url: id => `https://gemini.google.com/app/${id}`,
+    convId: u => { const p = new URL(u).pathname, s = /^\/share\/([0-9a-f]{8,})/i.exec(p); return s ? 'share-' + s[1] : (/\/app\/([0-9a-f]{8,})/i.exec(p) || /\/gem\/[^/]+\/([0-9a-f]{8,})/i.exec(p) || [])[1] || null; },
+    url: id => id.startsWith('share-') ? `https://gemini.google.com/share/${id.slice(6)}` : `https://gemini.google.com/app/${id}`,
     parse(doc, url) {
       const convId = P.convId(url); if (!convId) return null;
       const messages = [];

@@ -37,8 +37,9 @@
   const P = CA.parsers.chatgpt = {
     name: 'ChatGPT',
     match: u => /^https:\/\/(chatgpt\.com|chat\.openai\.com)\//.test(u),
-    convId: u => (/\/c\/([0-9a-zA-Z-]{8,})/.exec(new URL(u).pathname) || [])[1] || null,
-    url: id => `https://chatgpt.com/c/${id}`,
+    // A public shared chat (/share/<id>) is saved too, under its own key 'share-<id>'.
+    convId: u => { const p = new URL(u).pathname, s = /^\/share\/([0-9a-zA-Z-]{8,})/.exec(p); return s ? 'share-' + s[1] : (/\/c\/([0-9a-zA-Z-]{8,})/.exec(p) || [])[1] || null; },
+    url: id => id.startsWith('share-') ? `https://chatgpt.com/share/${id.slice(6)}` : `https://chatgpt.com/c/${id}`,
     // Which strategy found the turns (for the "couldn't read this chat" report).
     turns(doc) {
       // Dec 2026 logged-in layout: data-conversation-role sits on an empty screen-reader <h4> ("You said:"), so the

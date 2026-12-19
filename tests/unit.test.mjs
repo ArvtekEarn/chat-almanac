@@ -319,3 +319,21 @@ test('ChatGPT parser: turn keys from data-turn-key, and two scroll windows of on
   assert.deepEqual(rec.messages.filter(m => m.role === 'user').map(m => m.text), Array.from({ length: 40 }, (_, i) => `question ${i}`));
   assert.ok(!CA.toMarkdown(rec).includes('k3:'), 'keys never reach the Markdown');
 });
+
+test('public shared chats are saved too, under share-<id>, linking back to the share page', () => {
+  const cases = [
+    ['chatgpt', 'chatgpt-share-code.html', 'https://chatgpt.com/share/6b22e5b4-2a58-83ed-91be-4444a5280c13'],
+    ['claude', 'claude-share-lock.html', 'https://claude.ai/share/39946df9-7dda-4cd7-9cc3-209f0ff742a2'],
+    ['gemini', 'gemini-share-rfid.html', 'https://gemini.google.com/share/0d59863c1d9d'],
+  ];
+  for (const [site, file, url] of cases) {
+    const r = CA.parsers[site].parse(live(file), url);
+    assert.ok(r, site); assert.equal(r.convId, 'share-' + url.split('/').pop(), site); assert.equal(r.url, url, site);
+    assert.ok(r.messages.length >= 2 && r.title, site);
+    assert.equal(CA.parserFor(url), CA.parsers[site]);
+  }
+  // app chat ids unchanged
+  assert.equal(CA.parsers.chatgpt.convId('https://chatgpt.com/g/g-abc/c/69734757-b228-838c-aede-bbf74a03e150'), '69734757-b228-838c-aede-bbf74a03e150');
+  assert.equal(CA.parsers.claude.url('39946df9-7dda-4cd7-9cc3-209f0ff742a2'), 'https://claude.ai/chat/39946df9-7dda-4cd7-9cc3-209f0ff742a2');
+  assert.equal(CA.parsers.gemini.convId('https://gemini.google.com/app/8c88c9c5dc150000'), '8c88c9c5dc150000');
+});
