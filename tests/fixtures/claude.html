@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Rust lifetimes explained - Claude</title></head>
+<!-- Hand-written fixture modeled on claude.ai's public structure (user-message testid, font-claude-response). NOT a capture of the live site. -->
+<body><div class="root"><header><button data-testid="chat-menu-trigger">Rust lifetimes explained</button></header>
+<div class="flex-1 flex flex-col">
+ <div data-test-render-count="1"><div class="group relative"><div data-testid="user-message" class="font-user-message"><p class="whitespace-pre-wrap break-words">Why does my function need 'a here?</p></div></div></div>
+ <div data-test-render-count="1"><div data-is-streaming="false"><div class="font-claude-response relative leading-[1.65rem]">
+   <div><div class="standard-markdown"><p class="whitespace-normal">Because the return value <em>borrows</em> from an argument.</p>
+   <ol><li><p>The compiler needs to know <strong>which</strong> input it borrows from.</p></li><li><p>Elision covers the one-input case.</p></li></ol>
+   <pre class="code-block"><div class="text-text-500">rust</div><div><code class="language-rust">fn first&lt;'a&gt;(x: &amp;'a str, y: &amp;str) -&gt; &amp;'a str { x }</code></div></pre>
+   <blockquote><p>Lifetimes describe, they don't extend.</p></blockquote></div></div>
+ </div><div class="actions"><button>Copy</button><button>Retry</button></div></div></div>
+ <div data-test-render-count="1"><div data-testid="user-message"><p class="whitespace-pre-wrap break-words">Thanks — and with structs?</p></div></div>
+ <div data-test-render-count="1"><div data-is-streaming="false"><div class="font-claude-response"><div class="standard-markdown"><p>Same idea: <code>struct Ref&lt;'a&gt;(&amp;'a str);</code></p></div></div></div></div>
+</div></div></body></html>

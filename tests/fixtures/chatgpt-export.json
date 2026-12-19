@@ -1,0 +1,7 @@
+[{"title":"Tax deadline Belgium","create_time":1765000000.5,"update_time":1765000500.1,"conversation_id":"6750aaaa-bbbb-8000-cccc-000000000001","current_node":"n4",
+  "mapping":{"root":{"id":"root","message":null,"parent":null,"children":["n1"]},
+   "n1":{"id":"n1","message":{"author":{"role":"system"},"content":{"content_type":"text","parts":[""]},"metadata":{"is_visually_hidden_from_conversation":true}},"parent":"root","children":["n2"]},
+   "n2":{"id":"n2","message":{"author":{"role":"user"},"content":{"content_type":"text","parts":["When is the tax deadline?"]}},"parent":"n1","children":["n3","n3b"]},
+   "n3b":{"id":"n3b","message":{"author":{"role":"assistant"},"content":{"content_type":"text","parts":["(abandoned branch)"]}},"parent":"n2","children":[]},
+   "n3":{"id":"n3","message":{"author":{"role":"tool"},"content":{"content_type":"code","text":"search()"}},"parent":"n2","children":["n4"]},
+   "n4":{"id":"n4","message":{"author":{"role":"assistant"},"content":{"content_type":"text","parts":["Usually **end of June** for paper, mid-July online."]}},"parent":"n3","children":[]}}}]

@@ -1,0 +1,13 @@
+{
+  "name": "chat-almanac",
+  "version": "1.0.0",
+  "description": "Chat Almanac browser extension (tests only)",
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "linkedom": "^0.18.15"
+  },
+  "private": true
+}

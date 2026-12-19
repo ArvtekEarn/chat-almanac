@@ -1,0 +1,308 @@
+{
+ "app": "chat-almanac",
+ "version": 1,
+ "exported": "2026-12-19T00:00:00Z",
+ "folders": [
+  {
+   "id": "f-work",
+   "name": "Work"
+  },
+  {
+   "id": "f-home",
+   "name": "Home"
+  },
+  {
+   "id": "f-learn",
+   "name": "Learning"
+  }
+ ],
+ "chats": [
+  {
+   "id": "chatgpt:demo0000-0000-4000-8000-000000000000",
+   "assistant": "chatgpt",
+   "convId": "demo0000-0000-4000-8000-000000000000",
+   "url": "https://chatgpt.com/c/demo0000-0000-4000-8000-000000000000",
+   "title": "Sourdough hydration math",
+   "messages": [
+    {
+     "role": "user",
+     "text": "I have 500 g flour and 350 g water. What is the hydration?"
+    },
+    {
+     "role": "assistant",
+     "text": "Hydration is water ÷ flour: 350 / 500 = **70 %**, a classic country loaf."
+    }
+   ],
+   "created": 1797499146985,
+   "updated": 1797671946985.0,
+   "folder": "f-home",
+   "tags": [
+    "recipes"
+   ],
+   "source": "page"
+  },
+  {
+   "id": "claude:demo0001-0000-4000-8000-000000000000",
+   "assistant": "claude",
+   "convId": "demo0001-0000-4000-8000-000000000000",
+   "url": "https://claude.ai/chat/demo0001-0000-4000-8000-000000000000",
+   "title": "Rust lifetimes explained",
+   "messages": [
+    {
+     "role": "user",
+     "text": "Why does my function need 'a here?"
+    },
+    {
+     "role": "assistant",
+     "text": "Because the return value borrows from an argument; the compiler needs to know which one."
+    }
+   ],
+   "created": 1797326346985,
+   "updated": 1797559626985.0,
+   "folder": "f-learn",
+   "tags": [
+    "rust",
+    "code"
+   ],
+   "source": "page"
+  },
+  {
+   "id": "gemini:demo0002-0000-4000-8000-000000000000",
+   "assistant": "gemini",
+   "convId": "demo0002-0000-4000-8000-000000000000",
+   "url": "https://gemini.google.com/app/demo000200000040",
+   "title": "Weekend in Ghent with kids",
+   "messages": [
+    {
+     "role": "user",
+     "text": "Plan a weekend in Ghent with two kids"
+    },
+    {
+     "role": "assistant",
+     "text": "Saturday: Gravensteen castle, boat tour on the Leie. Sunday: market, then a waffle."
+    }
+   ],
+   "created": 1797153546985,
+   "updated": 1797447306985.0,
+   "folder": "f-home",
+   "tags": [
+    "travel"
+   ],
+   "source": "page"
+  },
+  {
+   "id": "claude:demo0003-0000-4000-8000-000000000000",
+   "assistant": "claude",
+   "convId": "demo0003-0000-4000-8000-000000000000",
+   "url": "https://claude.ai/chat/demo0003-0000-4000-8000-000000000000",
+   "title": "Quarterly report outline",
+   "messages": [
+    {
+     "role": "user",
+     "text": "Draft an outline for the Q4 report"
+    },
+    {
+     "role": "assistant",
+     "text": "1. Highlights 2. Numbers 3. Risks 4. Next quarter. Keep the summary to half a page."
+    }
+   ],
+   "created": 1796980746985,
+   "updated": 1797334986985.0,
+   "folder": "f-work",
+   "tags": [
+    "writing"
+   ],
+   "source": "page"
+  },
+  {
+   "id": "chatgpt:demo0004-0000-4000-8000-000000000000",
+   "assistant": "chatgpt",
+   "convId": "demo0004-0000-4000-8000-000000000000",
+   "url": "https://chatgpt.com/c/demo0004-0000-4000-8000-000000000000",
+   "title": "Regex for Belgian postcodes",
+   "messages": [
+    {
+     "role": "user",
+     "text": "Regex for a Belgian postcode?"
+    },
+    {
+     "role": "assistant",
+     "text": "Use `^[1-9]\\d{3}$`: four digits, not starting with 0."
+    }
+   ],
+   "created": 1796807946985,
+   "updated": 1797222666985.0,
+   "folder": "f-learn",
+   "tags": [
+    "code"
+   ],
+   "source": "page"
+  },
+  {
+   "id": "gemini:demo0005-0000-4000-8000-000000000000",
+   "assistant": "gemini",
+   "convId": "demo0005-0000-4000-8000-000000000000",
+   "url": "https://gemini.google.com/app/demo000500000040",
+   "title": "Compare two phone plans",
+   "messages": [
+    {
+     "role": "user",
+     "text": "Which plan is cheaper for 20 GB a month?"
+    },
+    {
+     "role": "assistant",
+     "text": "Plan B: €15 for 25 GB beats plan A's €18 for 20 GB."
+    }
+   ],
+   "created": 1796635146985,
+   "updated": 1797110346985.0,
+   "folder": null,
+   "tags": [],
+   "source": "page"
+  },
+  {
+   "id": "chatgpt:demo0006-0000-4000-8000-000000000000",
+   "assistant": "chatgpt",
+   "convId": "demo0006-0000-4000-8000-000000000000",
+   "url": "https://chatgpt.com/c/demo0006-0000-4000-8000-000000000000",
+   "title": "Birthday party games for 8-year-olds",
+   "messages": [
+    {
+     "role": "user",
+     "text": "Ideas for indoor party games, age 8"
+    },
+    {
+     "role": "assistant",
+     "text": "Treasure hunt with riddles, musical statues, a paper-plane contest."
+    }
+   ],
+   "created": 1796462346985,
+   "updated": 1796998026985.0,
+   "folder": "f-home",
+   "tags": [
+    "kids"
+   ],
+   "source": "page"
+  },
+  {
+   "id": "claude:demo0007-0000-4000-8000-000000000000",
+   "assistant": "claude",
+   "convId": "demo0007-0000-4000-8000-000000000000",
+   "url": "https://claude.ai/chat/demo0007-0000-4000-8000-000000000000",
+   "title": "Explain CRDTs simply",
+   "messages": [
+    {
+     "role": "user",
+     "text": "Explain CRDTs like I'm busy"
+    },
+    {
+     "role": "assistant",
+     "text": "Data types that merge without conflicts: every copy can change, and all copies end up the same."
+    }
+   ],
+   "created": 1796289546985,
+   "updated": 1796885706985.0,
+   "folder": "f-learn",
+   "tags": [
+    "code",
+    "sync"
+   ],
+   "source": "page"
+  },
+  {
+   "id": "chatgpt:demo0008-0000-4000-8000-000000000000",
+   "assistant": "chatgpt",
+   "convId": "demo0008-0000-4000-8000-000000000000",
+   "url": "https://chatgpt.com/c/demo0008-0000-4000-8000-000000000000",
+   "title": "Cover letter tone check",
+   "messages": [
+    {
+     "role": "user",
+     "text": "Is this cover letter too formal?"
+    },
+    {
+     "role": "assistant",
+     "text": "A little: shorten the first paragraph and say what you did, with one number."
+    }
+   ],
+   "created": 1796116746985,
+   "updated": 1796773386985.0,
+   "folder": "f-work",
+   "tags": [
+    "writing"
+   ],
+   "source": "page"
+  },
+  {
+   "id": "gemini:demo0009-0000-4000-8000-000000000000",
+   "assistant": "gemini",
+   "convId": "demo0009-0000-4000-8000-000000000000",
+   "url": "https://gemini.google.com/app/demo000900000040",
+   "title": "Houseplants that survive low light",
+   "messages": [
+    {
+     "role": "user",
+     "text": "Plants for a dark corner?"
+    },
+    {
+     "role": "assistant",
+     "text": "ZZ plant, snake plant, pothos: water every two to three weeks."
+    }
+   ],
+   "created": 1795943946985,
+   "updated": 1796661066985.0,
+   "folder": "f-home",
+   "tags": [],
+   "source": "page"
+  },
+  {
+   "id": "claude:demo0010-0000-4000-8000-000000000000",
+   "assistant": "claude",
+   "convId": "demo0010-0000-4000-8000-000000000000",
+   "url": "https://claude.ai/chat/demo0010-0000-4000-8000-000000000000",
+   "title": "SQL window functions cheat sheet",
+   "messages": [
+    {
+     "role": "user",
+     "text": "Give me a window functions cheat sheet"
+    },
+    {
+     "role": "assistant",
+     "text": "ROW_NUMBER, RANK, LAG/LEAD, SUM() OVER (PARTITION BY … ORDER BY …)."
+    }
+   ],
+   "created": 1795771146985,
+   "updated": 1796548746985.0,
+   "folder": "f-learn",
+   "tags": [
+    "code",
+    "sql"
+   ],
+   "source": "page"
+  },
+  {
+   "id": "chatgpt:demo0011-0000-4000-8000-000000000000",
+   "assistant": "chatgpt",
+   "convId": "demo0011-0000-4000-8000-000000000000",
+   "url": "https://chatgpt.com/c/demo0011-0000-4000-8000-000000000000",
+   "title": "Meal plan for a busy week",
+   "messages": [
+    {
+     "role": "user",
+     "text": "Five quick dinners, under 30 minutes"
+    },
+    {
+     "role": "assistant",
+     "text": "Stir-fry, shakshuka, pasta e fagioli, sheet-pan chicken, lentil soup."
+    }
+   ],
+   "created": 1795598346985,
+   "updated": 1796436426985.0,
+   "folder": null,
+   "tags": [
+    "recipes"
+   ],
+   "source": "page"
+  }
+ ]
+}

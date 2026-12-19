@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Chat Almanac</title><link rel="stylesheet" href="panel.css"></head>
+<body>
+<header>
+  <div class="brand"><img src="icons/32.png" alt=""><b>Chat Almanac</b><span class="private" title="Your chats are stored only in this browser. No account, no server, no analytics.">🔒 100% local</span>
+    <button id="openTab" class="ghost" title="Open in a tab">⤢</button></div>
+  <input id="q" type="search" placeholder="Search all your AI chats…" autocomplete="off" autofocus>
+  <div class="filters">
+    <select id="fAssistant"><option value="">All assistants</option><option value="chatgpt">ChatGPT</option><option value="claude">Claude</option><option value="gemini">Gemini</option></select>
+    <select id="fTag"><option value="">All tags</option></select>
+  </div>
+  <div id="folders" class="folders"></div>
+</header>
+<div id="bulk" class="bulk" hidden>
+  <span id="selCount"></span>
+  <select id="bulkFolder"><option value="">Move to…</option></select>
+  <input id="bulkTag" placeholder="+ tag" size="7">
+  <button id="bulkExport">Export</button><button id="bulkDelete" class="danger">Delete</button><button id="bulkClear" class="ghost">✕</button>
+</div>
+<main><ul id="list"></ul><div id="empty" class="empty" hidden></div></main>
+<footer>
+  <div class="row"><span id="count"></span><label class="selall"><input type="checkbox" id="selAll"> all shown</label></div>
+  <div class="row">
+    <button id="exportAll" title="Every chat as a Markdown file, one folder per folder, in a ZIP">Export all (.zip)</button>
+    <button id="backup" title="Everything (chats, folders, tags) in one JSON file">Backup</button>
+    <button id="import" title="A Chat Almanac backup, or conversations.json from a ChatGPT or Claude data export">Import…</button>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+  </div>
+  <details id="settings"><summary>Settings &amp; privacy</summary>
+    <p>Save chats I open on:
+      <label><input type="checkbox" data-cap="chatgpt"> ChatGPT</label>
+      <label><input type="checkbox" data-cap="claude"> Claude</label>
+      <label><input type="checkbox" data-cap="gemini"> Gemini</label></p>
+    <p class="small">Chat Almanac reads the conversation you have open and keeps a copy in this browser (IndexedDB). It has no server, no account and no analytics, and makes no network request of its own. Uninstalling it deletes the copy; export or back up first.</p>
+    <button id="wipe" class="danger">Delete all saved chats</button>
+  </details>
+  <div id="toast" class="toast" hidden></div>
+</footer>
+<dialog id="dlg"><form method="dialog"><p id="dlgMsg"></p><input id="dlgIn"><menu><button value="cancel" class="ghost">Cancel</button><button value="ok" id="dlgOk">OK</button></menu></form></dialog>
+<script src="lib/search.js"></script><script src="lib/export.js"></script><script src="lib/model.js"></script><script src="lib/db.js"></script>
+<script src="panel.js"></script>
+</body></html>
