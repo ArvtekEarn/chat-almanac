@@ -20,7 +20,8 @@ Full policy: [site/index.html](site/index.html).
 
 ## Install
 
-- Chrome Web Store / Firefox Add-ons / Edge Add-ons: links coming once the listings are approved.
+- Chrome: [Chat Almanac on the Chrome Web Store](https://chromewebstore.google.com/detail/ikajfncdmkcnoccaaihgkpnphjiadheb).
+- Firefox Add-ons / Edge Add-ons: not listed yet.
 - From source (Chrome or Edge): `chrome://extensions` (or `edge://extensions`) → Developer mode → **Load unpacked** → the `extension/` folder.
 - From source (Firefox): run `./build.sh`, then `about:debugging` → This Firefox → **Load Temporary Add-on** → `dist/firefox/manifest.json`.
 
