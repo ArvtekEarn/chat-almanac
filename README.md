@@ -21,7 +21,8 @@ Full policy: [site/index.html](site/index.html).
 ## Install
 
 - Chrome: [Chat Almanac on the Chrome Web Store](https://chromewebstore.google.com/detail/ikajfncdmkcnoccaaihgkpnphjiadheb).
-- Firefox Add-ons / Edge Add-ons: not listed yet.
+- Firefox: [Chat Almanac on Firefox Add-ons](https://addons.mozilla.org/firefox/addon/chat-almanac-for-ai-chats/).
+- Edge Add-ons: not listed yet (the Chrome Web Store version installs in Edge).
 - From source (Chrome or Edge): `chrome://extensions` (or `edge://extensions`) → Developer mode → **Load unpacked** → the `extension/` folder.
 - From source (Firefox): run `./build.sh`, then `about:debugging` → This Firefox → **Load Temporary Add-on** → `dist/firefox/manifest.json`.
 
